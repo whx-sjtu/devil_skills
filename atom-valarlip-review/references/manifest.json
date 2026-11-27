@@ -1,0 +1,84 @@
+{
+  "repository": "ROCm/ATOM",
+  "reviewer": "valarLip",
+  "window_start_inclusive": "2025-11-25T16:00:00Z",
+  "window_end_exclusive": "2026-11-26T16:00:00Z",
+  "timezone": "Asia/Shanghai",
+  "window_note": "Calendar dates 2025-11-26 through 2026-11-26, frozen at original task date; created_at for comments and submittedAt for reviews.",
+  "source_commit": "6180dbcff9e17bf857f1e3b2f25c06771d1671f9",
+  "pull_requests_scanned": 3471,
+  "pull_request_pages": 70,
+  "review_overflow_PRs_fully_refetched_with_author_filter": [
+    2037,
+    2274,
+    2298,
+    2364,
+    2535,
+    2582,
+    2665,
+    2707,
+    2708,
+    2755,
+    2962
+  ],
+  "inline_pages": 173,
+  "inline_raw_records": 17262,
+  "inline_last_page_size": 62,
+  "conversation_pages": 69,
+  "conversation_raw_records": 6832,
+  "conversation_last_page_size": 32,
+  "in_scope_counts": {
+    "inline": 1359,
+    "review": 2636,
+    "conversation": 214
+  },
+  "in_scope_PRs": 1375,
+  "in_scope_records": 4209,
+  "nonempty_records": 3001,
+  "body_characters": 5567427,
+  "review_states": {
+    "COMMENTED": 699,
+    "APPROVED": 1011,
+    "DISMISSED": 138,
+    "CHANGES_REQUESTED": 788
+  },
+  "excluded_non_PR_issue_comment_ids": [
+    3869067317,
+    3963621127,
+    4105495515,
+    4241206996,
+    4258851479,
+    4302533747,
+    4333172289,
+    4677174566,
+    4702235552,
+    4762102225,
+    5426080179,
+    5448700279,
+    5450227922
+  ],
+  "raw_files_sha256": {
+    "conversation-pages.json": "fdd67af07086d235ed32a833c6c4a4432746e7cc89b1cb94616b0e789d424e3d",
+    "inline-pages.json": "fcdf515eff200679cc428975821517459c5f4bef1bbe0aeb3565d2ffe42b7076",
+    "pulls-reviews-pages.json": "bf4bf1830b25b2f259c76ababb6f980bcda3b12da08c65104655d9051fb02af9"
+  },
+  "limitations": [
+    "Visible retained records only; deleted comments and private draft reviews are unavailable.",
+    "Latest visible edited body/state is collected; historical edits are not reconstructed.",
+    "PR outcomes do not identify which change caused approval."
+  ],
+  "semantic_reading_audit": {
+    "complete": true,
+    "read_levels": {
+      "non_substantive": 1341,
+      "full": 2852,
+      "duplicate_with_fully_read_key": 16
+    },
+    "definition": "Full denotes reading of the textual body; not historical GPU reproduction or exhaustive code review of every PR. Topic mappings are retrieval hints, not independent mandates or causal evidence.",
+    "verified_selected_quotations": 291,
+    "distinct_selected_quote_sources": 255,
+    "skill_citation_urls": 95
+  },
+  "completed_at_utc": "2026-11-26T19:02:02.077371+00:00",
+  "attachment_note": "Six records contain image references: two public review screenshots were visually inspected (PR614 accuracy failure, PR2369 conflicts); three quoted author benchmark images and one administrative screenshot were not used to derive additional numerical claims."
+}

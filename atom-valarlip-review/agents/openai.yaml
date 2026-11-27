@@ -1,0 +1,4 @@
+interface:
+  display_name: "ATOM · valarLip Review"
+  short_description: "Review and fix ATOM PRs from valarLip's review history"
+  default_prompt: "Use $atom-valarlip-review to review this ATOM PR, fix supported issues locally, and report validation gaps."
