@@ -1,0 +1,53 @@
+{
+  "downloaded_on": "2026-10-12",
+  "sources": [
+    {
+      "file": "upstream/vllm-pr-checklist.md",
+      "repository": "vllm-project/vllm",
+      "commit": "36f397281295f5b58852a7eaf429b90348161079",
+      "path": ".agents/skills/pr-checklist/SKILL.md",
+      "url": "https://github.com/vllm-project/vllm/blob/36f397281295f5b58852a7eaf429b90348161079/.agents/skills/pr-checklist/SKILL.md",
+      "sha256": "469ae884985d29553448e5fe22a9f2b19a1e6fd9edab28af50a82e4141a20e42"
+    },
+    {
+      "file": "upstream/vllm-LICENSE.txt",
+      "repository": "vllm-project/vllm",
+      "commit": "36f397281295f5b58852a7eaf429b90348161079",
+      "path": "LICENSE",
+      "url": "https://github.com/vllm-project/vllm/blob/36f397281295f5b58852a7eaf429b90348161079/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "file": "upstream/trtllm-semantic-review-prompt.md",
+      "repository": "NVIDIA/TensorRT-LLM",
+      "commit": "afc1fa27447464405e971b39ff3c7df63cc85e71",
+      "path": ".github/semantic-review-prompt.md",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/afc1fa27447464405e971b39ff3c7df63cc85e71/.github/semantic-review-prompt.md",
+      "sha256": "021152a7e63c37c07baee8d0cb67a96e2332d2493aa4985e1eb27d2c268bab8c"
+    },
+    {
+      "file": "upstream/trtllm-semantic-review.md",
+      "repository": "NVIDIA/TensorRT-LLM",
+      "commit": "afc1fa27447464405e971b39ff3c7df63cc85e71",
+      "path": ".github/semantic-review.md",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/afc1fa27447464405e971b39ff3c7df63cc85e71/.github/semantic-review.md",
+      "sha256": "0aa95e1f7099370807d3e3de37d898b604b081d2c2439660aa46f561f33a9e3f"
+    },
+    {
+      "file": "upstream/trtllm-code-contribution.md",
+      "repository": "NVIDIA/TensorRT-LLM",
+      "commit": "afc1fa27447464405e971b39ff3c7df63cc85e71",
+      "path": ".claude/skills/trtllm-code-contribution/SKILL.md",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/afc1fa27447464405e971b39ff3c7df63cc85e71/.claude/skills/trtllm-code-contribution/SKILL.md",
+      "sha256": "2084f9e9b411d096df038c81d79046128cb46b5dc65696b32a0bede048bbd96e"
+    },
+    {
+      "file": "upstream/TensorRT-LLM-LICENSE.txt",
+      "repository": "NVIDIA/TensorRT-LLM",
+      "commit": "afc1fa27447464405e971b39ff3c7df63cc85e71",
+      "path": "LICENSE",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/afc1fa27447464405e971b39ff3c7df63cc85e71/LICENSE",
+      "sha256": "a56e691155bb532ea212f701d3ecacb2db549fa64757f9bad3e06bc9177f46ea"
+    }
+  ]
+}

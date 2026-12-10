@@ -1,0 +1,15 @@
+[dry-run] kimik3_tput_vs_e2e_norm_interactivity.png  x=p90_e2e_norm
+    B200 (Dynamo vLLM)              7 pts  peak   9,073  conc 96,48,24,14,8,4,1
+    MI355X (ATOM, published)        7 pts  peak  11,323  conc 56,32,14,12,8,2,1
+    MI355X (vLLM)                   8 pts  peak  13,045  conc 70,48,44,14,10,8,4,1
+    MI355X (ATOM, this run)         3 pts  peak   4,615  conc 8,2,1
+[dry-run] kimik3_tput_vs_interactivity.png  x=p90_intvty
+    B200 (Dynamo vLLM)              7 pts  peak   9,073  conc 96,48,24,14,8,4,1
+    MI355X (ATOM, published)        8 pts  peak  11,323  conc 56,32,14,12,8,4,2,1
+    MI355X (vLLM)                   8 pts  peak  13,045  conc 70,48,44,14,10,8,4,1
+    MI355X (ATOM, this run)         4 pts  peak   4,615  conc 8,4,2,1
+[dry-run] kimik3_tco_vs_interactivity.png  x=p90_intvty
+    B200 (Dynamo vLLM)             optimal points:  7  peak 18.88M tok/$  @ $1.73/chip/hr
+    MI355X (ATOM, published)       optimal points:  8  peak 27.18M tok/$  @ $1.5/chip/hr
+    MI355X (vLLM)                  optimal points:  8  peak 31.31M tok/$  @ $1.5/chip/hr
+    MI355X (ATOM, this run)        optimal points:  4  peak 11.08M tok/$  @ $1.5/chip/hr

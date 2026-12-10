@@ -1,0 +1,21 @@
+{
+  "downloaded_on": "2026-10-12",
+  "sources": [
+    {
+      "file": "upstream/sglang-kl-consistency-test.md",
+      "repository": "sgl-project/sglang",
+      "commit": "f5f5003323ea42fae3193dd0e39dabf3b430e457",
+      "path": ".agents/skills/kl-consistency-test/SKILL.md",
+      "url": "https://github.com/sgl-project/sglang/blob/f5f5003323ea42fae3193dd0e39dabf3b430e457/.agents/skills/kl-consistency-test/SKILL.md",
+      "sha256": "248b5f6e5d34299b16210703cb091965e949a9c051a399fea76d46e1b013a074"
+    },
+    {
+      "file": "upstream/sglang-LICENSE.txt",
+      "repository": "sgl-project/sglang",
+      "commit": "f5f5003323ea42fae3193dd0e39dabf3b430e457",
+      "path": "LICENSE",
+      "url": "https://github.com/sgl-project/sglang/blob/f5f5003323ea42fae3193dd0e39dabf3b430e457/LICENSE",
+      "sha256": "1495e1e757ef4d0925a2350563cf5754bb23c51701a8ec4fb3c5cdcbedae6747"
+    }
+  ]
+}

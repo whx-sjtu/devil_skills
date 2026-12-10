@@ -1,0 +1,76 @@
+{
+  "_comment": "Worked example: Kimi-K3 AgentX. No \"charts\" block, so the two default views are rendered (tok/s/chip against each interactivity definition). Reference series are a 2026-09-17 snapshot of the InferenceX public API; the 'ci' series came from a public InferenceX CI sweep via github_run_to_series.py. Copy this file next to your own series JSON and edit labels, colors and y_max.",
+  "out_dir": "out",
+  "data": [
+    {
+      "file": "kimi_k3_ref.json"
+    },
+    {
+      "file": "kimi_k3_ci.json",
+      "key": "ci"
+    }
+  ],
+  "title_prefix": "Kimi K3 AgentX",
+  "out_prefix": "kimik3_",
+  "y_key": "tput_per_chip",
+  "y_label": "Token Throughput per Chip (tok/s/chip)",
+  "y_max": 14000,
+  "y_tick_step": 1000,
+  "subtitle_extra": "reference series: InferenceX public API (2026-09-17)",
+  "series": [
+    {
+      "key": "b200_dynamo-vllm",
+      "label": "B200 (Dynamo vLLM)",
+      "color": "#35C05A",
+      "ls": "-",
+      "marker": "o",
+      "lw": 2.0,
+      "ms": 6,
+      "z": 3,
+      "tco_rate": 1.73
+    },
+    {
+      "key": "mi355x_atom",
+      "label": "MI355X (ATOM, published)",
+      "color": "#F87A8E",
+      "ls": "-",
+      "marker": "o",
+      "lw": 2.0,
+      "ms": 6,
+      "z": 3,
+      "tco_rate": 1.5
+    },
+    {
+      "key": "mi355x_vllm",
+      "label": "MI355X (vLLM)",
+      "color": "#E8232A",
+      "ls": "-",
+      "marker": "o",
+      "lw": 2.0,
+      "ms": 6,
+      "z": 3,
+      "tco_rate": 1.5
+    },
+    {
+      "key": "ci",
+      "label": "MI355X (ATOM, this run)",
+      "color": "#00C2D1",
+      "ls": "--",
+      "marker": "D",
+      "lw": 3.0,
+      "ms": 9,
+      "z": 5,
+      "tco_rate": 1.5
+    }
+  ],
+  "tco": {
+    "x_key": "p90_intvty",
+    "out": "kimik3_tco_vs_interactivity.png",
+    "xlabel": "P90 Interactivity (tok/s/user)",
+    "ylabel": "Total Tokens per $1 TCO (tok/$)",
+    "title": "Kimi K3 AgentX \u2014 Total Tokens per $1 TCO vs P90 Interactivity",
+    "y_max": 34,
+    "y_tick_step": 2,
+    "default_rate": 1.5
+  }
+}

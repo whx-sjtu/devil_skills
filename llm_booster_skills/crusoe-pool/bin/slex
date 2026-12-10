@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""slex — run a command inside a teammate's Slurm hold, as them, keyless.
+
+The hold owner runs `slex serve` (as themselves, once). A teammate who holds a
+cgp lease covering one of the owner's nodes runs:
+
+    slex run --owner yuhua --lease L1234 -- python bench.py
+
+and the command executes inside the owner's Slurm allocation, *as the owner*,
+without ever touching the owner's ssh key.
+
+Auth has two legs, both already trusted on this cluster:
+  1. Identity: the request is a file in the owner's spool dir; its uid is set by
+     the OS (NFS), so the real submitter cannot be forged.
+  2. Permission: that uid must hold a cgp lease (state.json ledger) on a node the
+     owner holds. Nothing else is checked.
+
+A command running as the owner can do anything the owner can (incl. read the
+owner's key) — this is full trust by design, the team's decision. Every request
+is logged to <spool>/agent.log.
+"""
+import argparse
+import json
+import os
+import pwd
+import shlex
+import subprocess
+import sys
+import time
+import uuid
+
+POOL = os.environ.get("CGP_DIR", "/shared_nfs/crusoe-pool")
+STATE_F = os.path.join(POOL, "state.json")
+CFG_F = os.path.join(POOL, "config.json")
+EXEC_DIR = os.path.join(POOL, "exec")
+DENY_RC = 77  # exit code slex uses when a request is refused
+
+
+def load_state():
+    with open(STATE_F) as f:
+        return json.load(f)
+
+
+def node_prefix():
+    try:
+        return json.load(open(CFG_F)).get("node_prefix", "crsuse2-m2m-v3-")
+    except Exception:
+        return "crsuse2-m2m-v3-"
+
+
+def owner_nodes(state, owner):
+    nodes = state.get("holds", {}).get("nodes", {})
+    return {n: h for n, h in nodes.items() if h.get("user") == owner}
+
+
+def authorize(state, requester, lease_id, owner, node_override=None):
+    """(node, hold_job) if requester may run as owner, else raise ValueError."""
+    lease = state.get("leases", {}).get(lease_id)
+    if not lease:
+        raise ValueError(f"lease {lease_id} not found (released?)")
+    if lease.get("user") != requester:
+        raise ValueError(f"lease {lease_id} is {lease.get('user')}'s, not {requester}'s")
+    mine = owner_nodes(state, owner)
+    lease_nodes = [a["node"] for a in lease.get("alloc", [])]
+    cand = [n for n in lease_nodes if n in mine]
+    if node_override:
+        cand = [n for n in cand if n == node_override]
+    if not cand:
+        raise ValueError(
+            f"lease {lease_id} covers {lease_nodes or '[]'}, "
+            f"none held by {owner} ({sorted(mine) or '[]'})")
+    n = cand[0]
+    return n, mine[n]["job"]
+
+
+def spool_for(owner):
+    return os.path.join(EXEC_DIR, owner)
+
+
+def serve(args):
+    owner = pwd.getpwuid(os.getuid()).pw_name
+    d = spool_for(owner)
+    os.makedirs(d, exist_ok=True)
+    os.chmod(d, 0o1777)  # sticky + world-writable: anyone submits, only owner reaps
+    logf = open(os.path.join(d, "agent.log"), "a")
+
+    def say(msg):
+        line = f"{time.strftime('%F %T')} {msg}"
+        print(line, flush=True)
+        logf.write(line + "\n")
+        logf.flush()
+
+    pfx = node_prefix()
+    say(f"serve as {owner}, spool {d}, poll {args.interval}s")
+    while True:
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith(".req"):
+                continue
+            reqid = fn[:-4]
+            base = os.path.join(d, reqid)
+            req, run = base + ".req", base + ".run"
+            try:
+                st = os.stat(req)
+            except FileNotFoundError:
+                continue
+            requester = pwd.getpwuid(st.st_uid).pw_name
+            try:
+                os.rename(req, run)  # claim once; owner owns the dir so always allowed
+            except OSError:
+                continue
+            try:
+                body = json.load(open(run))
+            except Exception as e:
+                open(base + ".out", "w").write(f"slex: unreadable request: {e}\n")
+                open(base + ".rc", "w").write("255\n")
+                continue
+            cmd = body.get("cmd", "")
+            try:
+                state = load_state()
+                node, job = authorize(state, requester, body.get("lease", ""),
+                                      owner, body.get("node"))
+            except ValueError as e:
+                open(base + ".out", "w").write(f"slex: denied: {e}\n")
+                open(base + ".rc", "w").write(f"{DENY_RC}\n")
+                say(f"DENY {reqid} {requester}: {e}")
+                continue
+            gpus = ",".join(
+                str(g) for a in state["leases"][body["lease"]]["alloc"]
+                if a["node"] == node for g in a.get("gpus", []))
+            say(f"RUN  {reqid} {requester} lease={body.get('lease')} "
+                f"node={node} job={job}: {cmd}")
+            inner = f"export SLEX_GPUS={gpus}; {cmd}"
+            wrapped = (
+                f"srun --jobid={job} --overlap -N1 -w {pfx}{node} "
+                f"bash -lc {shlex.quote(inner)} "
+                f"> {shlex.quote(base + '.out')} 2>&1; "
+                f"echo $? > {shlex.quote(base + '.rc')}")
+            subprocess.Popen(wrapped, shell=True)  # fire and forget; .rc marks done
+        time.sleep(args.interval)
+
+
+def run(args):
+    d = spool_for(args.owner)
+    if not os.path.isdir(d):
+        sys.exit(f"slex: {args.owner} is not serving (no {d})")
+    if not args.cmd:
+        sys.exit("slex: no command (put it after `--`)")
+    reqid = uuid.uuid4().hex[:8]
+    base = os.path.join(d, reqid)
+    body = {"lease": args.lease, "cmd": " ".join(args.cmd)}
+    if args.node:
+        body["node"] = args.node
+    with open(base + ".tmp", "w") as f:
+        json.dump(body, f)
+    os.rename(base + ".tmp", base + ".req")  # atomic publish
+    print(f"slex: {reqid} -> {args.owner} (lease {args.lease})", file=sys.stderr)
+    out, rc = base + ".out", base + ".rc"
+    pos = 0
+    while True:
+        if os.path.exists(out):
+            with open(out) as f:
+                f.seek(pos)
+                chunk = f.read()
+                pos += len(chunk)
+            sys.stdout.write(chunk)
+            sys.stdout.flush()
+        if os.path.exists(rc):
+            code = (open(rc).read().strip() or "1")
+            sys.exit(int(code))
+        time.sleep(0.3)
+
+
+def selftest(args):
+    state = {
+        "holds": {"nodes": {
+            "254": {"job": "349146", "user": "yuhua"},
+            "011": {"job": "370311", "user": "xiaobizh"},
+        }},
+        "leases": {
+            "Lgood": {"user": "yuhzhu", "alloc": [{"node": "254", "gpus": [0, 1]}]},
+            "Lwrongnode": {"user": "yuhzhu", "alloc": [{"node": "011", "gpus": [0]}]},
+            "Lother": {"user": "perzhang", "alloc": [{"node": "254", "gpus": [0]}]},
+        },
+    }
+    assert authorize(state, "yuhzhu", "Lgood", "yuhua") == ("254", "349146")
+    for lease, req, why in [
+        ("Lgood", "mallory", "not the lease owner"),
+        ("Lwrongnode", "yuhzhu", "lease node not held by owner"),
+        ("Lother", "yuhzhu", "lease owned by someone else"),
+        ("Lmissing", "yuhzhu", "lease does not exist"),
+    ]:
+        try:
+            authorize(state, req, lease, "yuhua")
+            raise AssertionError(f"should have denied: {why}")
+        except ValueError:
+            pass
+    # node override that does not match is denied
+    try:
+        authorize(state, "yuhzhu", "Lgood", "yuhua", node_override="011")
+        raise AssertionError("override to unheld node should deny")
+    except ValueError:
+        pass
+    print("selftest ok")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    sub = p.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("serve", help="run the agent as yourself (the hold owner)")
+    s.add_argument("--interval", type=float, default=1.0, help="poll seconds")
+    s.set_defaults(fn=serve)
+    r = sub.add_parser("run", help="submit a command to an owner's hold")
+    r.add_argument("--owner", default="yuhua", help="whose hold to run in")
+    r.add_argument("--lease", required=True, help="your cgp lease id on the owner's node")
+    r.add_argument("--node", help="force a node (default: first match)")
+    r.add_argument("cmd", nargs=argparse.REMAINDER, help="command after --")
+    r.set_defaults(fn=run)
+    t = sub.add_parser("selftest", help="check the authorization logic")
+    t.set_defaults(fn=selftest)
+    args = p.parse_args()
+    if getattr(args, "cmd", None) == "run" and args.cmd and args.cmd[0] == "--":
+        args.cmd = args.cmd[1:]
+    args.fn(args)
+
+
+if __name__ == "__main__":
+    main()

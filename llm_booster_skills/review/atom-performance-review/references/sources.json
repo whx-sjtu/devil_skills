@@ -1,0 +1,45 @@
+{
+  "downloaded_on": "2026-10-12",
+  "sources": [
+    {
+      "file": "upstream/vllm-kernel-microbenchmark.md",
+      "repository": "vllm-project/vllm",
+      "commit": "36f397281295f5b58852a7eaf429b90348161079",
+      "path": ".agents/skills/kernel-microbenchmark/SKILL.md",
+      "url": "https://github.com/vllm-project/vllm/blob/36f397281295f5b58852a7eaf429b90348161079/.agents/skills/kernel-microbenchmark/SKILL.md",
+      "sha256": "ff2695ccd604bb70626f7b7f027232b19704bb5160dda4952916385f95ce8d4c"
+    },
+    {
+      "file": "upstream/vllm-LICENSE.txt",
+      "repository": "vllm-project/vllm",
+      "commit": "36f397281295f5b58852a7eaf429b90348161079",
+      "path": "LICENSE",
+      "url": "https://github.com/vllm-project/vllm/blob/36f397281295f5b58852a7eaf429b90348161079/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "file": "upstream/trtllm-perf-torch-sync-free.md",
+      "repository": "NVIDIA/TensorRT-LLM",
+      "commit": "afc1fa27447464405e971b39ff3c7df63cc85e71",
+      "path": ".claude/skills/perf-torch-sync-free/SKILL.md",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/afc1fa27447464405e971b39ff3c7df63cc85e71/.claude/skills/perf-torch-sync-free/SKILL.md",
+      "sha256": "bf46757e5ba4a750b3cbb7b9b971c33e34441aa83a2dce5714ce08022bfa4707"
+    },
+    {
+      "file": "upstream/trtllm-perf-torch-cuda-graphs.md",
+      "repository": "NVIDIA/TensorRT-LLM",
+      "commit": "afc1fa27447464405e971b39ff3c7df63cc85e71",
+      "path": ".claude/skills/perf-torch-cuda-graphs/SKILL.md",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/afc1fa27447464405e971b39ff3c7df63cc85e71/.claude/skills/perf-torch-cuda-graphs/SKILL.md",
+      "sha256": "aee437b6c16ce1799d35f4af30d0ee86c4059bb9756be0b3df27f319d06f117e"
+    },
+    {
+      "file": "upstream/TensorRT-LLM-LICENSE.txt",
+      "repository": "NVIDIA/TensorRT-LLM",
+      "commit": "afc1fa27447464405e971b39ff3c7df63cc85e71",
+      "path": "LICENSE",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/afc1fa27447464405e971b39ff3c7df63cc85e71/LICENSE",
+      "sha256": "a56e691155bb532ea212f701d3ecacb2db549fa64757f9bad3e06bc9177f46ea"
+    }
+  ]
+}
